@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نتائج انتخابات إسبانيا - Reuters</title>
+  <style>
+    :root {
+      --bg-main: #090d16;
+      --bg-card: #111827;
+      --bg-card-hover: #162033;
+      --bg-chip: #1e293b;
+      --border-color: rgba(148, 163, 184, 0.16);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-blue: #3b82f6;
+      --accent-green: #10b981;
+      --accent-purple: #8b5cf6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Kufi Arabic", sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #131c31 0%, var(--bg-main) 55%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 20px 14px 48px;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: linear-gradient(145deg, rgba(23, 33, 56, 0.92), rgba(15, 23, 42, 0.95));
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge-official {
+      background: rgba(59, 130, 246, 0.18);
+      color: #60a5fa;
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+    }
+
+    .site-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .hero-banner {
+      text-align: center;
+      padding: 24px 18px;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.18), rgba(16, 185, 129, 0.12));
+    }
+
+    .hero-banner h2 {
+      font-size: 21px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .hero-banner p {
+      color: #cbd5e1;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .link-card {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .link-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(96, 165, 250, 0.45);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .card-info {
+      flex: 1;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: rgba(59, 130, 246, 0.16);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+
+    .tag.green {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    .tag.purple {
+      background: rgba(139, 92, 246, 0.16);
+      color: #c4b5fd;
+      border-color: rgba(139, 92, 246, 0.3);
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .card-desc {
+      color: var(--text-muted);
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+
+    .icon-box {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #1d4ed8, #0f766e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(29, 78, 216, 0.3);
+    }
+
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .feature-pill {
+      background: var(--bg-chip);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      color: #e2e8f0;
+      font-size: 12px;
+      padding: 6px 11px;
+      border-radius: 10px;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      background: linear-gradient(90deg, #059669, #10b981);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 13px 18px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--bg-chip);
+      color: var(--text-main);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #283548;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #10b981;
+      color: #06281e;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 999;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 480px) {
+      .actions {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- Header Card -->
+    <header class="card">
+      <div class="header-top">
+        <div class="brand">
+          <span class="badge-official">SHARED HUB</span>
+          <h1 class="site-title">روابط الانتخابات والرسوم البيانية</h1>
+        </div>
+        <button class="btn-secondary" type="button" onclick="copyText(window.location.href, 'تم نسخ رابط صفحتك!')">
+          📋 نسخ رابط الصفحة
+        </button>
+      </div>
+      <p class="subtitle">
+        صفحة سريعة ومنظمة لمشاركة الروابط المهمة مع الأصدقاء مع إمكانية الفتح المباشر أو نسخ الرابط بضغطة واحدة.
+      </p>
+    </header>
+
+    <!-- Hero Card -->
+    <section class="card hero-banner">
+      <h2>نتائج انتخابات إسبانيا عبر Reuters Graphics</h2>
+      <p>
+        تغطية تفاعلية وخرائط ورسوم بيانية لتتبع النتائج والمعطيات بوضوح وسرعة.
+      </p>
+    </section>
+
+    <!-- Main Target Link Card -->
+    <article class="card link-card">
+      <div class="card-head">
+        <div class="card-info">
+          <div class="meta-row">
+            <span class="tag green">REUTERS • GRAPHICS</span>
+            <span class="tag">SPAIN ELECTION</span>
+          </div>
+          <h3 class="card-title">Spain Election Results – Reuters</h3>
+          <p class="card-desc">
+            الاطلاع على نتائج الانتخابات الإسبانية والبيانات التفاعلية مباشرة من منصة Reuters Graphics.
+          </p>
+        </div>
+        <div class="icon-box">ES</div>
+      </div>
+
+      <div class="features">
+        <span class="feature-pill">📊 رسوم بيانية تفاعلية</span>
+        <span class="feature-pill">🗺️ توزيع النتائج</span>
+        <span class="feature-pill">⚡ فتح فوري</span>
+      </div>
+
+      <div class="actions">
+        <a
+          class="btn-primary"
+          href="https://www.reuters.com/graphics/SPAIN-ELECTION/RESULTS/gkplygylbvb/?utm_source=chatgpt.com"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          فتح صفحة النتائج ↗
+        </a>
+        <button
+          class="btn-secondary"
+          type="button"
+          onclick="copyText('https://www.reuters.com/graphics/SPAIN-ELECTION/RESULTS/gkplygylbvb/?utm_source=chatgpt.com', 'تم نسخ رابط Reuters!')"
+        >
+          نسخ الرابط
+        </button>
+      </div>
+    </article>
+
+    <!-- Extra Customizable Card Example -->
+    <article class="card link-card">
+      <div class="card-head">
+        <div class="card-info">
+          <div class="meta-row">
+            <span class="tag purple">إضافة سريعة</span>
+          </div>
+          <h3 class="card-title">أضف رابطاً ثانياً لصحابك</h3>
+          <p class="card-desc">
+            يمكنك تعديل هذا الكرت ووضع أي رابط إخباري أو أداة أخرى تريد مشاركتها مع أصدقائك.
+          </p>
+        </div>
+        <div class="icon-box" style="background: linear-gradient(135deg, #6d28d9, #2563eb);">+</div>
+      </div>
+
+      <div class="actions">
+        <a
+          class="btn-primary"
+          href="https://www.reuters.com/graphics/SPAIN-ELECTION/RESULTS/gkplygylbvb/?utm_source=chatgpt.com"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          زيارة الرابط ↗
+        </a>
+        <button
+          class="btn-secondary"
+          type="button"
+          onclick="copyText('https://www.reuters.com/graphics/SPAIN-ELECTION/RESULTS/gkplygylbvb/?utm_source=chatgpt.com', 'تم نسخ الرابط!')"
+        >
+          نسخ الرابط
+        </button>
+      </div>
+    </article>
+  </main>
+
+  <div id="toast" class="toast">تم النسخ</div>
+
+  <script>
+    function copyText(text, message) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(message)).catch(() => fallbackCopy(text, message));
+      } else {
+        fallbackCopy(text, message);
+      }
+    }
+
+    function fallbackCopy(text, message) {
+      const area = document.createElement("textarea");
+      area.value = text;
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand("copy");
+      document.body.removeChild(area);
+      showToast(message);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message || "تم النسخ";
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+  </script>
+</body>
+</html>
